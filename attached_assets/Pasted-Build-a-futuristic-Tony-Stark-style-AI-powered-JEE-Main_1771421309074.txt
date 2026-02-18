@@ -1,0 +1,181 @@
+Build a futuristic Tony Stark–style AI-powered JEE Mains Mission Control Dashboard for my 42-day preparation.
+
+The project should feel like a real JARVIS interface for studying.
+
+====================================
+1. ACCESS LOCK SYSTEM (SECURE ENTRY)
+====================================
+
+- When the website opens, show a futuristic "Access Required" lock screen.
+- Ask for a secret access key/password.
+- Only after entering the correct code, the dashboard opens.
+- Wrong code shows "ACCESS DENIED" with red alert animation + glitch effect.
+- Store password securely (not plain text in code).
+
+After login:
+- Show the key owner name at top:
+   "Welcome back, Commander Suji Sir"
+
+====================================
+2. MAIN DASHBOARD: 42-DAY JEE PLAN
+====================================
+
+Create a complete 42-day tracker.
+
+Each day must include:
+
+Physics:
+- Minimum 20+ questions practice
+- DPP tasks
+
+Chemistry:
+- Minimum 20+ questions practice
+- DPP tasks
+
+Math:
+- Minimum 20+ questions practice
+- DPP tasks
+
+Also include:
+- Revision task
+- Notes review task
+
+Every 7th day:
+- Full Mock Test checkbox
+
+====================================
+3. CHECKLIST SYSTEM + TICK PROGRESS
+====================================
+
+Each day should have checkboxes:
+
+✅ Physics Questions Done  
+✅ Chemistry Questions Done  
+✅ Math Questions Done  
+✅ Daily DPP Completed  
+✅ Revision Done  
+✅ Mock Test Done (weekly)
+
+Allow user to tick tasks.
+
+Save all progress automatically.
+
+====================================
+4. ADVANCED ANALYTICS + AI REPORT
+====================================
+
+Add an AI Performance Panel:
+
+- Total Days Completed
+- Daily Efficiency %
+- Subject-wise progress graphs
+- Weekly performance report
+- Streak counter (days in a row completed)
+
+AI messages like:
+
+"Sir, today's efficiency is 82%."
+"Physics output is strong, Chemistry needs reinforcement."
+
+====================================
+5. WEAK TOPIC DETECTION SYSTEM
+====================================
+
+Add a feature:
+
+- If user skips a subject repeatedly,
+  AI should flag it as weak.
+
+Example:
+"Alert: Chemistry consistency dropped for 3 days."
+
+Show Weak Zone Panel:
+- Weak Subject
+- Missed Questions Count
+- Suggested recovery plan
+
+====================================
+6. VOICE ASSISTANT (JARVIS MODE)
+====================================
+
+Add a voice assistant using Web Speech API:
+
+- On dashboard load, JARVIS speaks:
+
+"Good morning Sir. Your JEE mission targets are ready."
+
+Voice commands like:
+
+- "Show today's tasks"
+- "Mark Physics complete"
+- "Open Analytics"
+- "Start Mock Test Mode"
+
+====================================
+7. AUTO REMINDERS + NOTIFICATIONS
+====================================
+
+Add reminder system:
+
+- Daily study reminder popup
+- Notification like:
+
+"Sir, today's 60 questions are pending."
+
+Allow user to set reminder time.
+
+====================================
+8. PDF EXPORT SYSTEM
+====================================
+
+Add button:
+
+📄 Export Progress Report
+
+It should generate a PDF containing:
+
+- Completed days
+- Subject performance
+- Weekly efficiency
+- Weak zones
+
+Use jsPDF library.
+
+====================================
+9. UI DESIGN: TONY STARK HUD STYLE
+====================================
+
+The UI must look like:
+
+- Dark futuristic theme
+- Neon glow borders
+- Glassmorphism panels
+- Animated AI elements
+- Circular progress rings
+- Smooth transitions
+
+It should feel like a Stark Industries AI dashboard.
+
+====================================
+10. TECH STACK REQUIRED
+====================================
+
+Use:
+
+- React + Tailwind CSS
+- Chart.js for graphs
+- LocalStorage or Firebase for saving progress
+- Web Speech API for voice assistant
+- jsPDF for PDF export
+
+====================================
+11. FINAL REQUIREMENTS
+====================================
+
+- Fully responsive (mobile + desktop)
+- All buttons and features must work
+- Clean production-ready code
+- No broken UI
+- Feels like a real AI-powered JEE Mission Control System
+
+Deliver the full working Replit project.
