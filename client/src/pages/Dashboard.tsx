@@ -4,7 +4,7 @@ import { LockScreen } from "@/components/LockScreen";
 import { JarvisPanel } from "@/components/JarvisPanel";
 import { ChecklistModal } from "@/components/ChecklistModal";
 import { motion } from "framer-motion";
-import { Calendar, User, ShieldCheck, Trophy } from "lucide-react";
+import { Calendar, User, ShieldCheck, Trophy, AlertTriangle } from "lucide-react";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 import { format } from "date-fns";
@@ -24,21 +24,23 @@ export default function Dashboard() {
     ? Math.round(stats.reduce((acc, curr) => acc + (curr.efficiency || 0), 0) / stats.length) 
     : 0;
 
-  // Handle first unlock greeting
+  const handleUnlock = () => {
+    console.log("handleUnlock called in Dashboard");
+    setLocked(false);
+  };
+
+  // Simplified greeting logic to prevent issues
   useEffect(() => {
     if (!locked) {
-      setTimeout(() => {
-        if (window.speechSynthesis) {
-          const u = new SpeechSynthesisUtterance("Welcome back, Commander Suji Sir. Systems are online.");
-          u.voice = window.speechSynthesis.getVoices().find(v => v.name.includes("Google US English")) || null;
-          u.pitch = 0.9;
-          window.speechSynthesis.speak(u);
-        }
-      }, 1000);
+      console.log("System unlocked, starting greeting...");
+      const utter = new SpeechSynthesisUtterance("Welcome back, Commander Suji Sir. Systems are online.");
+      utter.pitch = 0.9;
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
     }
   }, [locked]);
 
-  if (locked) return <LockScreen onUnlock={() => setLocked(false)} />;
+  if (locked) return <LockScreen onUnlock={handleUnlock} />;
 
   // Generate grid items
   const gridItems = Array.from({ length: TOTAL_DAYS }, (_, i) => {
@@ -181,7 +183,7 @@ export default function Dashboard() {
              
              <div className="mt-4 p-3 bg-red-950/20 border border-red-500/30 rounded">
                 <h4 className="text-red-400 text-xs font-bold mb-1 flex items-center gap-1">
-                  <ShieldAlert size={12}/> WEAK ZONES DETECTED
+                  <AlertTriangle size={12}/> WEAK ZONES DETECTED
                 </h4>
                 <p className="text-xs text-red-300/70 font-mono">
                   Analysis indicates lower efficiency in Thermodynamics & Calculus. Recommendation: Review Day 14 notes.

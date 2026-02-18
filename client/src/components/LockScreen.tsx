@@ -22,10 +22,17 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
     const val = e.target.value.toUpperCase();
     setCode(val);
     setError(false);
+    
+    console.log("Current input:", val);
 
     if (val === "JARVIS") {
+      console.log("Passcode correct, triggering onUnlock");
       onUnlock();
-    } else if (val.length >= 6) {
+      return;
+    } 
+    
+    if (val.length >= 6) {
+      console.log("Passcode incorrect, triggering error");
       setError(true);
       setTimeout(() => setCode(""), 500);
     }
