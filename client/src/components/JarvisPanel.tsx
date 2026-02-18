@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Mic, MicOff, Activity, BarChart3, BrainCircuit } from "lucide-react";
 import { useStats, useAiAnalysis } from "@/hooks/use-stats";
 import { ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from "recharts";
+import { cn } from "@/lib/utils";
 
 export function JarvisPanel() {
   const [isListening, setIsListening] = useState(false);
@@ -10,7 +11,7 @@ export function JarvisPanel() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const { data: stats } = useStats();
   const analyze = useAiAnalysis();
-  
+
   // Audio Ring Animation Ref
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -73,10 +74,10 @@ export function JarvisPanel() {
     const voices = window.speechSynthesis.getVoices();
     const preferredVoice = voices.find(v => v.name.includes("Google US English") || v.name.includes("Samantha"));
     if (preferredVoice) utterance.voice = preferredVoice;
-    
+
     utterance.pitch = 0.9;
     utterance.rate = 1.1;
-    
+
     utterance.onend = () => setIsSpeaking(false);
     window.speechSynthesis.speak(utterance);
   };
@@ -147,10 +148,10 @@ export function JarvisPanel() {
         <div className="absolute top-2 left-2 text-xs font-mono text-primary/50 flex items-center gap-1">
           <BrainCircuit size={14} /> AI CORE
         </div>
-        
+
         <canvas ref={canvasRef} width={160} height={160} className="mb-4" />
-        
-        <motion.div 
+
+        <motion.div
           key={message}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -178,7 +179,7 @@ export function JarvisPanel() {
           <div className="text-xs font-mono text-primary/50 flex items-center gap-1">
             <Activity size={14} /> EFFICIENCY TREND
           </div>
-          <button 
+          <button
             onClick={handleAnalyze}
             disabled={analyze.isPending}
             className="text-[10px] px-2 py-1 border border-primary/30 rounded text-primary hover:bg-primary/10 transition-colors uppercase tracking-wider"
@@ -186,7 +187,7 @@ export function JarvisPanel() {
             {analyze.isPending ? "SCANNING..." : "RUN DIAGNOSTICS"}
           </button>
         </div>
-        
+
         <div className="flex-1 w-full min-h-0">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData}>
@@ -196,18 +197,18 @@ export function JarvisPanel() {
                   <stop offset="95%" stopColor="#00f3ff" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <Tooltip 
+              <Tooltip
                 contentStyle={{ backgroundColor: '#000', border: '1px solid #00f3ff', borderRadius: '4px' }}
                 itemStyle={{ color: '#00f3ff' }}
                 cursor={{ stroke: '#00f3ff', strokeDasharray: '3 3' }}
               />
-              <Area 
-                type="monotone" 
-                dataKey="eff" 
-                stroke="#00f3ff" 
+              <Area
+                type="monotone"
+                dataKey="eff"
+                stroke="#00f3ff"
                 strokeWidth={2}
-                fillOpacity={1} 
-                fill="url(#colorEff)" 
+                fillOpacity={1}
+                fill="url(#colorEff)"
               />
             </AreaChart>
           </ResponsiveContainer>

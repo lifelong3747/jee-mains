@@ -28,7 +28,7 @@ export function ChecklistModal({ day, open, onOpenChange, data }: ChecklistModal
 
   const tasks = [
     { key: "physicsQuestions", label: "Physics (20+ Qs)", icon: Beaker },
-    { key: "chemistryQuestions", label: "Chemistry (20+ Qs)", icon: FlaskConical }, // lucide-react doesn't have FlaskConical in all versions, fallback to Beaker logic below
+    { key: "chemistryQuestions", label: "Chemistry (20+ Qs)", icon: Beaker },
     { key: "mathQuestions", label: "Math (20+ Qs)", icon: Calculator },
     { key: "dppCompleted", label: "Daily Practice Problem", icon: PenTool },
     { key: "revisionDone", label: "Revision Session", icon: BookOpen },
