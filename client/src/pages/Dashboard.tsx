@@ -176,7 +176,7 @@ export default function Dashboard() {
              <div className="grid grid-cols-1 gap-2">
                 <button 
                   onClick={() => window.print()} 
-                  className="w-full py-3 px-4 bg-primary/5 border border-primary/30 rounded text-primary hover:bg-primary/20 transition-all font-mono text-sm uppercase tracking-wider flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 bg-primary/5 border border-primary/30 rounded text-primary hover:bg-primary/20 active:scale-95 transition-all font-mono text-sm uppercase tracking-wider flex items-center justify-center gap-2"
                 >
                   <FileTextIcon /> EXPORT PDF REPORT
                 </button>

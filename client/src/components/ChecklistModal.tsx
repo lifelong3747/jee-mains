@@ -57,8 +57,11 @@ export function ChecklistModal({ day, open, onOpenChange, data }: ChecklistModal
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.05 }}
+              whileHover={{ x: 5, backgroundColor: "rgba(0, 243, 255, 0.1)" }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => handleToggle(task.key as keyof DailyStat)}
               className={cn(
-                "flex items-center space-x-4 p-4 rounded-lg border transition-all duration-300",
+                "flex items-center space-x-4 p-4 rounded-lg border transition-all duration-150 cursor-pointer",
                 data?.[task.key] 
                   ? "bg-primary/10 border-primary shadow-[0_0_15px_rgba(0,243,255,0.15)]" 
                   : "bg-black/40 border-primary/20 hover:border-primary/50"
@@ -67,8 +70,8 @@ export function ChecklistModal({ day, open, onOpenChange, data }: ChecklistModal
               <Checkbox 
                 id={task.key} 
                 checked={!!data?.[task.key]}
-                onCheckedChange={() => handleToggle(task.key as keyof DailyStat)}
-                className="data-[state=checked]:bg-primary data-[state=checked]:text-black border-primary"
+                onCheckedChange={() => {}} /* Handled by parent div click for better hit area */
+                className="data-[state=checked]:bg-primary data-[state=checked]:text-black border-primary pointer-events-none"
               />
               <Label 
                 htmlFor={task.key} 
@@ -87,8 +90,11 @@ export function ChecklistModal({ day, open, onOpenChange, data }: ChecklistModal
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 }}
+              whileHover={{ x: 5, backgroundColor: "rgba(255, 0, 255, 0.1)" }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => handleToggle('mockTestDone')}
               className={cn(
-                "flex items-center space-x-4 p-4 rounded-lg border border-accent/50 transition-all duration-300",
+                "flex items-center space-x-4 p-4 rounded-lg border border-accent/50 transition-all duration-150 cursor-pointer",
                 data?.mockTestDone 
                   ? "bg-accent/10 border-accent shadow-[0_0_15px_rgba(255,0,255,0.2)]" 
                   : "bg-black/40 hover:border-accent"
@@ -97,8 +103,8 @@ export function ChecklistModal({ day, open, onOpenChange, data }: ChecklistModal
                <Checkbox 
                 id="mockTestDone" 
                 checked={!!data?.mockTestDone}
-                onCheckedChange={() => handleToggle('mockTestDone')}
-                className="data-[state=checked]:bg-accent data-[state=checked]:text-white border-accent"
+                onCheckedChange={() => {}}
+                className="data-[state=checked]:bg-accent data-[state=checked]:text-white border-accent pointer-events-none"
               />
               <Label htmlFor="mockTestDone" className="flex-1 cursor-pointer flex items-center gap-3 text-lg font-rajdhani font-bold">
                 <Brain size={20} className="text-accent" />

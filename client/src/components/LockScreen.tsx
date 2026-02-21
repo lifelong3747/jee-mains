@@ -85,7 +85,8 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
             type="text"
             value={code}
             onChange={handleInput}
-            className="w-full bg-transparent border-b-2 border-primary/30 focus:border-primary outline-none text-center text-4xl font-mono tracking-[0.5em] text-white py-2 uppercase placeholder:text-primary/10 transition-all"
+            autoFocus
+            className="w-full bg-transparent border-b-2 border-primary/30 focus:border-primary outline-none text-center text-4xl font-mono tracking-[0.5em] text-white py-2 uppercase placeholder:text-primary/10 transition-all cursor-none"
             placeholder="______"
             maxLength={6}
           />
