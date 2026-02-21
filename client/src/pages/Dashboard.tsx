@@ -81,7 +81,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-0">
         
         {/* LEFT COLUMN: STATS & TRACKER */}
-        <div className="lg:col-span-8 flex flex-col gap-6 overflow-hidden">
+        <div className="lg:col-span-8 flex flex-col gap-6">
           
           {/* Top Metric Cards */}
           <div className="grid grid-cols-3 gap-4 h-32">
@@ -105,7 +105,7 @@ export default function Dashboard() {
           </div>
 
           {/* Grid Tracker */}
-          <div className="hud-panel flex-1 p-6 overflow-y-auto">
+          <div className="hud-panel flex-1 p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-primary tracking-widest flex items-center gap-2">
                 <Trophy size={20} /> 42-DAY PROTOCOL MAP
@@ -133,10 +133,11 @@ export default function Dashboard() {
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ delay: idx * 0.01 }}
-                      whileHover={{ scale: 1.1, zIndex: 10 }}
+                      whileHover={{ scale: 1.05, zIndex: 10 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => setSelectedDay(item.dayNum)}
                       className={cn(
-                        "aspect-square rounded-md relative flex flex-col items-center justify-center border transition-all duration-300 group",
+                        "aspect-square rounded-md relative flex flex-col items-center justify-center border transition-all duration-150 group",
                         isComplete ? "bg-primary/20 border-primary shadow-[0_0_10px_rgba(0,243,255,0.3)]" : 
                         isActive ? "bg-secondary/20 border-secondary shadow-[0_0_15px_rgba(59,130,246,0.4)] animate-pulse-slow" :
                         "bg-black/40 border-primary/10 hover:border-primary/50"
