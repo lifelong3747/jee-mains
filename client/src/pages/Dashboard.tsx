@@ -78,13 +78,13 @@ export default function Dashboard() {
       </header>
 
       {/* MAIN CONTENT GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* LEFT COLUMN: STATS & TRACKER */}
         <div className="lg:col-span-8 flex flex-col gap-6">
           
           {/* Top Metric Cards */}
-          <div className="grid grid-cols-3 gap-4 h-32">
+          <div className="grid grid-cols-3 gap-4 h-24">
             {[
               { label: "MISSION PROGRESS", value: `${completedDays}/${TOTAL_DAYS}`, sub: "DAYS COMPLETE", color: "text-primary" },
               { label: "CURRENT DAY", value: `DAY ${currentDay}`, sub: "ACTIVE PHASE", color: "text-secondary" },
@@ -95,18 +95,18 @@ export default function Dashboard() {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: i * 0.1 }}
-                className="hud-panel p-4 flex flex-col justify-center items-center hover:bg-white/5 transition-colors"
+                className="hud-panel p-2 flex flex-col justify-center items-center hover:bg-white/5 transition-colors"
               >
-                <h3 className="text-[10px] md:text-xs font-mono text-muted-foreground mb-1">{metric.label}</h3>
-                <p className={cn("text-2xl md:text-4xl font-bold neon-text", metric.color)}>{metric.value}</p>
-                <p className="text-[10px] text-primary/40 font-mono mt-1 tracking-widest">{metric.sub}</p>
+                <h3 className="text-[10px] font-mono text-muted-foreground mb-0.5">{metric.label}</h3>
+                <p className={cn("text-xl md:text-2xl font-bold neon-text", metric.color)}>{metric.value}</p>
+                <p className="text-[8px] text-primary/40 font-mono mt-0.5 tracking-widest">{metric.sub}</p>
               </motion.div>
             ))}
           </div>
 
           {/* Grid Tracker */}
-          <div className="hud-panel flex-1 p-6">
-            <div className="flex items-center justify-between mb-6">
+          <div className="hud-panel p-4">
+            <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-primary tracking-widest flex items-center gap-2">
                 <Trophy size={20} /> 42-DAY PROTOCOL MAP
               </h2>
@@ -144,7 +144,7 @@ export default function Dashboard() {
                       )}
                     >
                       <span className={cn(
-                        "text-lg md:text-2xl font-bold font-rajdhani",
+                        "text-base md:text-xl font-bold font-rajdhani",
                         isComplete ? "text-primary neon-text" : isActive ? "text-secondary" : "text-muted-foreground"
                       )}>
                         {item.dayNum}
